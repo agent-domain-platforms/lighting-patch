@@ -1,0 +1,141 @@
+{
+  "schema_version": "1",
+  "canonical_repository": "https://github.com/agent-domain-platforms/agent-domain-platforms",
+  "package": {
+    "tag": "v0.1.0-alpha.7",
+    "commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+    "path": "packages/lighting"
+  },
+  "catalog": {
+    "tag": "v0.1.0-alpha.7",
+    "commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+    "path": "capabilities.json"
+  },
+  "generator": {
+    "path": "tools/build_domain_distributions.py",
+    "sha256": "ca24e7d47d2541a3b3789534eed76f3c6d0c2dc34dc4097fd4fc9b5bcc273d54"
+  },
+  "files": {
+    ".gitattributes": {
+      "source_commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+      "source_path": ".gitattributes",
+      "sha256": "fa073905f0ee19608afcf7f19a6b44d130182c7d82307326a7213644a433552a"
+    },
+    ".gitignore": {
+      "source_commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+      "source_path": ".gitignore",
+      "sha256": "1fdeb0425839191c2c45a87053979718d505604bc9d51ea6b7536dad27b62804"
+    },
+    "LICENSE": {
+      "source_commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+      "source_path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "README.md": {
+      "sha256": "bb0b15b0dd3b5600c5cdad52d3ded76214eeceb78b8c1a4eac9855635e9b3325"
+    },
+    "capabilities.json": {
+      "sha256": "9e0789ae5c881b657d34c870f2224dc537f9f7595e377fe7108219153efc83a6"
+    },
+    "packages/lighting/LICENSE": {
+      "source_commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+      "source_path": "packages/lighting/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "packages/lighting/MANIFEST.in": {
+      "source_commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+      "source_path": "packages/lighting/MANIFEST.in",
+      "sha256": "e856d81795f286029739ff0e39d6d105e5f334d0ccf69e72d66d3c8dc1625a2b"
+    },
+    "packages/lighting/README.md": {
+      "source_commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+      "source_path": "packages/lighting/README.md",
+      "sha256": "172523b6351d446b6de957d6aec259aa7807366b52d79ad00cb0da0450c1f409"
+    },
+    "packages/lighting/THIRD_PARTY_NOTICES.md": {
+      "source_commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+      "source_path": "packages/lighting/THIRD_PARTY_NOTICES.md",
+      "sha256": "1acc8a87d6d677fc2260ae0f0181daf9a53aae92ae098314c415f8a61b00ad18"
+    },
+    "packages/lighting/capabilities.json": {
+      "source_commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+      "source_path": "packages/lighting/capabilities.json",
+      "sha256": "07890f772850c1ffbfefa2a4c7d27a71a4e6774d25dc6fe6cb9336e3b603fbdc"
+    },
+    "packages/lighting/examples/design.mvr": {
+      "source_commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+      "source_path": "packages/lighting/examples/design.mvr",
+      "sha256": "7ee9117921cda908e51b6e2e854dc054c3f2c2581591f362cce3d4941a850774"
+    },
+    "packages/lighting/examples/field-ok.csv": {
+      "source_commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+      "source_path": "packages/lighting/examples/field-ok.csv",
+      "sha256": "a7b484721280ac9c23d475b86b46275bc58f933769670cd90bc41e59f7e10163"
+    },
+    "packages/lighting/examples/field-rejected.csv": {
+      "source_commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+      "source_path": "packages/lighting/examples/field-rejected.csv",
+      "sha256": "e7eef1b5694743e4bd60629f1f337324262aa68f8318347c4cbd194965624928"
+    },
+    "packages/lighting/examples/make_fixtures.py": {
+      "source_commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+      "source_path": "packages/lighting/examples/make_fixtures.py",
+      "sha256": "60e36e96d347a93092ac109c9a20de6512c3a25af978410b94f963b0143625ca"
+    },
+    "packages/lighting/examples/mapping.json": {
+      "source_commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+      "source_path": "packages/lighting/examples/mapping.json",
+      "sha256": "f99629a832a91a20f47938490d80393d2a275bbbb4219bae6c895cb5af7f3461"
+    },
+    "packages/lighting/examples/run_demo.py": {
+      "source_commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+      "source_path": "packages/lighting/examples/run_demo.py",
+      "sha256": "6a78563fef9db9d23540ae697ce3384aee8e9b203de87cae6a774cb5169d73eb"
+    },
+    "packages/lighting/pyproject.toml": {
+      "source_commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+      "source_path": "packages/lighting/pyproject.toml",
+      "sha256": "1a334a6d1d3490245598c4d8cc8c1c9229b25d7d334c5be9d5ae21cef312304e"
+    },
+    "packages/lighting/src/adp_lighting/__init__.py": {
+      "source_commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+      "source_path": "packages/lighting/src/adp_lighting/__init__.py",
+      "sha256": "661446192cee61ae62369412bbd6951b5053cbdd7e7052fca3ba01f9a06ad57f"
+    },
+    "packages/lighting/src/adp_lighting/capabilities.json": {
+      "source_commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+      "source_path": "packages/lighting/src/adp_lighting/capabilities.json",
+      "sha256": "07890f772850c1ffbfefa2a4c7d27a71a4e6774d25dc6fe6cb9336e3b603fbdc"
+    },
+    "packages/lighting/src/adp_lighting/cli.py": {
+      "source_commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+      "source_path": "packages/lighting/src/adp_lighting/cli.py",
+      "sha256": "9cd18648fac3bd9dc98f7df822bf6953160fa2f803415459b1a34f86055dc777"
+    },
+    "packages/lighting/src/adp_lighting/inputs.py": {
+      "source_commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+      "source_path": "packages/lighting/src/adp_lighting/inputs.py",
+      "sha256": "4ac4215830d694f01848f5516a7da4572a6658a98012f62408b93541513fa3eb"
+    },
+    "packages/lighting/src/adp_lighting/reconcile.py": {
+      "source_commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+      "source_path": "packages/lighting/src/adp_lighting/reconcile.py",
+      "sha256": "cc3129ea09151536b96276fe7295dc4a18a5f35e28513eb7a69787239dedbce1"
+    },
+    "packages/lighting/src/adp_lighting/store.py": {
+      "source_commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+      "source_path": "packages/lighting/src/adp_lighting/store.py",
+      "sha256": "fac2fd8784be0bf3b7bc289a6a03e9a66603331a1da1b400552292cc947984e6"
+    },
+    "packages/lighting/src/adp_lighting/workflow.py": {
+      "source_commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+      "source_path": "packages/lighting/src/adp_lighting/workflow.py",
+      "sha256": "f619a3d97da451627f75acf8f8c42dec74c4e7d0ffaff8435d185378555d44ad"
+    },
+    "packages/lighting/tests/test_workflow.py": {
+      "source_commit": "a17a11d8a16fa0d82dbd6ec70ff1261b13236445",
+      "source_path": "packages/lighting/tests/test_workflow.py",
+      "sha256": "0239257c867258656fb51ebb9fbcb16d951bb6353afc76c349b9f9cd937108cb"
+    }
+  }
+}
