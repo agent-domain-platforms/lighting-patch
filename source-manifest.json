@@ -11,15 +11,26 @@
     "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
     "path": "capabilities.json"
   },
+  "skill": {
+    "tag": "skills-v0.1.3",
+    "commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+    "path": "skills/mvr-dmx-patch"
+  },
+  "example": {
+    "tag": "skills-v0.1.3",
+    "commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+    "path": "examples/verified/lighting",
+    "catalog": "site/catalog.json"
+  },
   "generator": {
     "path": "tools/build_domain_distributions.py",
-    "sha256": "0b85dc2a6250bb6d08c72c4679e2f7f7781175d525a7db77f5c68e1f8efcc478"
+    "sha256": "211883aa626c13fb45641ac8b5759a0d3913768032da170b1ebed3cd1a911764"
   },
   "files": {
     ".gitattributes": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
       "source_path": ".gitattributes",
-      "sha256": "08cbc089f28b665077122216f0763570b2dcc833ed8cdde1b4d225dbe844dd97"
+      "sha256": "79fba5133d12b0c2ccfb1142a45c1704fc7724ea024272f5b0a67bb7730965fd"
     },
     ".gitignore": {
       "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -32,10 +43,40 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     "README.md": {
-      "sha256": "2faaf9085fe9e87fc64ed7dd2ea5d0e37aa7acf903778fe34df55c982cb9224f"
+      "sha256": "532aeeec3e3969052d137888e66161015447c47fdb0b8756486f894c31dddc9f"
     },
     "capabilities.json": {
-      "sha256": "55f68c72b16a236f4f8d7b57ec5f97bbeb49330b1d1cf696d16557bf634077c7"
+      "sha256": "345f145aebb15bc17df8f602a8124634a7d8f9a410c2b0c56fa31746d6873a11"
+    },
+    "examples/verified/lighting/README.md": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "examples/verified/lighting/README.md",
+      "sha256": "fdde7d030da29d55bef4fa7b570a1eae298da72720e8436bfb36ec8c4767c3bc"
+    },
+    "examples/verified/lighting/run.py": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "examples/verified/lighting/run.py",
+      "sha256": "b7914433ed5c1dcd7568c1247dc299bd1eacb8795c5fc3df4658082c78bbdcdf"
+    },
+    "examples/verified/lighting/sample/handoff.csv": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "examples/verified/lighting/sample/handoff.csv",
+      "sha256": "3d9a64f53c90680416db54f44860e65992573f31befff64fa3900b36348553c1"
+    },
+    "examples/verified/lighting/sample/review-ok.json": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "examples/verified/lighting/sample/review-ok.json",
+      "sha256": "d3446370a3e4ded9a3be243fd38517d61d78a2369afbef7ca2aa4a1681b089fa"
+    },
+    "examples/verified/lighting/sample/review-rejected.json": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "examples/verified/lighting/sample/review-rejected.json",
+      "sha256": "c56105f6a989c22061a0614a4bed0e2de794d65ed4f0f9a909b4534407fe2509"
+    },
+    "examples/verified/lighting/sample/workflow-result.json": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "examples/verified/lighting/sample/workflow-result.json",
+      "sha256": "965cf9454678976a5a31995fa45b9bfd6203cc80529d7b3f82fd62672f6321ab"
     },
     "packages/lighting/LICENSE": {
       "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -181,6 +222,16 @@
       "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
       "source_path": "packages/lighting/tests/test_workflow.py",
       "sha256": "0239257c867258656fb51ebb9fbcb16d951bb6353afc76c349b9f9cd937108cb"
+    },
+    "skills/mvr-dmx-patch/SKILL.md": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "skills/mvr-dmx-patch/SKILL.md",
+      "sha256": "44e731dbab961eb93cbc838ea1e46327382de63da42877f234d2c089589e3eb6"
+    },
+    "tools/try_workflow.py": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "tools/try_workflow.py",
+      "sha256": "18b6717241b744dda61e7e64720bec4ee3eac2c5b02a03ba76fe9e6711f0fa96"
     }
   }
 }

@@ -95,5 +95,52 @@
       }
     }
   ],
-  "optional_skill": null
+  "optional_skill": "skills/mvr-dmx-patch/SKILL.md",
+  "worked_example": {
+    "question": "Which DMX slots collide?",
+    "before": "Three fixtures match by UUID or an explicit mapping",
+    "after": "The update overlaps slots 5–8 in universe 1, so the original handoff stays intact",
+    "input_kind": "synthetic",
+    "runner": "Python 3.12",
+    "side_effects": "Run downloads a verified package, installs dependencies temporarily and creates local files. Plan and verify work offline.",
+    "plan_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "lighting",
+      "--plan"
+    ],
+    "run_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "lighting",
+      "--out",
+      "trial-lighting"
+    ],
+    "verify_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "lighting",
+      "--verify",
+      "trial-lighting"
+    ],
+    "verify_sample_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "lighting",
+      "--verify",
+      "examples/verified/lighting/sample"
+    ],
+    "guide": "examples/verified/lighting/README.md",
+    "receipt": "examples/verified/lighting/sample/workflow-result.json",
+    "artifacts": [
+      "examples/verified/lighting/sample/handoff.csv",
+      "examples/verified/lighting/sample/review-rejected.json"
+    ],
+    "sha256": {
+      "examples/verified/lighting/sample/handoff.csv": "3d9a64f53c90680416db54f44860e65992573f31befff64fa3900b36348553c1",
+      "examples/verified/lighting/sample/review-ok.json": "d3446370a3e4ded9a3be243fd38517d61d78a2369afbef7ca2aa4a1681b089fa",
+      "examples/verified/lighting/sample/review-rejected.json": "c56105f6a989c22061a0614a4bed0e2de794d65ed4f0f9a909b4534407fe2509",
+      "examples/verified/lighting/sample/workflow-result.json": "965cf9454678976a5a31995fa45b9bfd6203cc80529d7b3f82fd62672f6321ab"
+    }
+  }
 }

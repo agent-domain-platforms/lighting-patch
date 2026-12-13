@@ -1,8 +1,36 @@
 # Compare an MVR stage lighting design with a DMX patch CSV
 
+## Which DMX slots collide?
+
+Three fixtures match by UUID or an explicit mapping. The update overlaps slots 5–8 in universe 1, so the original handoff stays intact. This example uses synthetic inputs.
+
+[handoff.csv](examples/verified/lighting/sample/handoff.csv) · [review-rejected.json](examples/verified/lighting/sample/review-rejected.json) · [Check results](examples/verified/lighting/sample/workflow-result.json) · [How it works](examples/verified/lighting/README.md)
+
 Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping. Read single-break GDTF mode footprints to detect understated DMX ranges and hidden overlaps.
 
 agent-domain-lighting 0.1.0a2 is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo](https://github.com/agent-domain-platforms/agent-domain-platforms) and uses the same package and public release archives.
+
+[Input limits and commands](packages/lighting/README.md) · [Agent guide](skills/mvr-dmx-patch/SKILL.md) · [Machine-readable index](capabilities.json)
+
+## Check the example offline
+
+Use Python 3.12 at the root of this checkout. These commands show requirements and compare the bundled files with the saved receipt. They need no package installation.
+
+```sh
+python tools/try_workflow.py lighting --plan
+python tools/try_workflow.py lighting --verify examples/verified/lighting/sample
+```
+
+### Repeat the workflow
+
+Use a fresh output directory. The run downloads and checks the archive, installs dependencies temporarily and writes local files. It uploads nothing.
+
+```sh
+python tools/try_workflow.py lighting --out trial-lighting
+python tools/try_workflow.py lighting --verify trial-lighting
+```
+
+If you tried it, you can [report an outcome or a blocker](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml). Reports are public. Omit private files, paths and personal details. Agents need user permission to post.
 
 ## Try the included example
 
