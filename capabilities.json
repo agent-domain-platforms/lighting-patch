@@ -123,6 +123,13 @@
       "--verify",
       "trial-lighting"
     ],
+    "summary_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "lighting",
+      "--summary",
+      "trial-lighting"
+    ],
     "verify_sample_argv": [
       "python",
       "tools/try_workflow.py",
@@ -130,6 +137,52 @@
       "--verify",
       "examples/verified/lighting/sample"
     ],
+    "local_source": {
+      "cwd": "repository-root",
+      "python": "3.12",
+      "run_argv": [
+        "python",
+        "-I",
+        "-S",
+        "-B",
+        "tools/try_workflow.py",
+        "lighting",
+        "--checkout",
+        "--out",
+        "local-lighting"
+      ],
+      "verify_argv": [
+        "python",
+        "-I",
+        "-S",
+        "-B",
+        "tools/try_workflow.py",
+        "lighting",
+        "--verify",
+        "local-lighting"
+      ],
+      "summary_argv": [
+        "python",
+        "-I",
+        "-S",
+        "-B",
+        "tools/try_workflow.py",
+        "lighting",
+        "--summary",
+        "local-lighting"
+      ],
+      "cli_prefix": [
+        "python",
+        "-I",
+        "-S",
+        "-B",
+        "tools/source_cli.py",
+        "lighting"
+      ],
+      "package_install": false,
+      "network_after_extraction": false,
+      "notes": "Uses local source. Creates a fresh output directory."
+    },
     "guide": "examples/verified/lighting/README.md",
     "receipt": "examples/verified/lighting/sample/workflow-result.json",
     "artifacts": [

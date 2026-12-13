@@ -1,5 +1,7 @@
 # Compare an MVR stage lighting design with a DMX patch CSV
 
+Run offline MVR patch validation against a CSV, match fixtures and check DMX overlaps. The CLI leaves the live console alone.
+
 ## Which DMX slots collide?
 
 Three fixtures match by UUID or an explicit mapping. The update overlaps slots 5–8 in universe 1, so the original handoff stays intact. This example uses synthetic inputs.
@@ -21,16 +23,29 @@ python tools/try_workflow.py lighting --plan
 python tools/try_workflow.py lighting --verify examples/verified/lighting/sample
 ```
 
-### Repeat the workflow
+### Run from this source tree
+
+With Python 3.12 and a trusted checkout, run these commands from its root. The first creates a new directory. All three run offline, without installing the package.
+
+```sh
+python -I -S -B tools/try_workflow.py lighting --checkout --out local-lighting
+python -I -S -B tools/try_workflow.py lighting --verify local-lighting
+python -I -S -B tools/try_workflow.py lighting --summary local-lighting
+```
+
+To work on your own inputs, use `python -I -S -B tools/source_cli.py lighting --help` and check the [supported profile](packages/lighting/README.md).
+
+### Repeat the workflow with the release archive
 
 Use a fresh output directory. The run downloads and checks the archive, installs dependencies temporarily and writes local files. It uploads nothing.
 
 ```sh
 python tools/try_workflow.py lighting --out trial-lighting
 python tools/try_workflow.py lighting --verify trial-lighting
+python tools/try_workflow.py lighting --summary trial-lighting
 ```
 
-If you tried it, you can [report an outcome or a blocker](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml). Reports are public. Omit private files, paths and personal details. Agents need user permission to post.
+The summary checks the bundled run locally. It leaves out personal paths and file contents. You can [report an outcome or a blocker](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml). Reports are public. Omit private files, paths and personal details. Agents need user permission to post.
 
 ## Try the included example
 
