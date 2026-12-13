@@ -1,8 +1,8 @@
 # Compare an MVR stage lighting design with a DMX patch CSV
 
-Reconcile an MVR fixture list with a venue patch by UUID or explicit mapping. Check DMX address conflicts and export a verified CSV with a local Python CLI. The workflow runs offline and sends no commands to a console.
+Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping. Read single-break GDTF mode footprints to detect understated DMX ranges and hidden overlaps.
 
-agent-domain-lighting 0.1.0a1 is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo](https://github.com/agent-domain-platforms/agent-domain-platforms) and uses the same package and public release archives.
+agent-domain-lighting 0.1.0a2 is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo](https://github.com/agent-domain-platforms/agent-domain-platforms) and uses the same package and public release archives.
 
 ## Try the included example
 
@@ -19,35 +19,38 @@ Use a fresh output directory. The demo exercises a valid patch and a rejected up
 
 - MVR 1.6 scene fixtures in the supported single-break profile
 - UTF-8 field CSV with field_id, uuid, name, universe, address and footprint, plus optional explicit mapping
+- Supported Patch2PDF CSV and explicit mapping with compatible MVR fixture types and modes
 
 ## Compose operations
 
+- Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping.
+- Experimental — Read single-break GDTF mode footprints to detect understated DMX ranges and hidden overlaps.
 - Import both files, resolve fixture identity, inspect the proposed patch and export the review.
 - Check a rejected update, recover the prior receipt and verify the committed CSV.
 
-The [CLI reference and worked examples](packages/lighting/README.md) show how to pass state, validation, artifact and operation references between commands. The [capability contract](packages/lighting/src/adp_lighting/capabilities.json) defines the exact request and response fields. The [platform overview](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/a17a11d8a16fa0d82dbd6ec70ff1261b13236445/docs/tasks/lighting.md) describes release verification.
+The [CLI reference and worked examples](packages/lighting/README.md) show how to pass state, validation, artifact and operation references between commands. The [capability contract](packages/lighting/src/adp_lighting/capabilities.json) defines the exact request and response fields. The [platform overview](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/4b6ef1711a040f9af9815b120792714997d471dc/docs/tasks/lighting.md) describes release verification.
 
 ### Choose another workflow in these cases
 
-- The task requires a physical transform merge, multipatch fixtures, extracting a GDTF footprint or live console control
+- Physical transform merging, multi-break or multi-patch fixtures, unsupported modes or live console control
 
 ## Install a verified release
 
 Use Python 3.11 or newer in a fresh virtual environment. Writing an artifact requires an existing local output directory with hard link support.
 
-Download the Python wheel listed below. Check its SHA-256 against the [published checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/SHA256SUMS) and [release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/release-manifest.json). Run these commands in an activated virtual environment. Adjust the archive path to match its download location.
+Download the Python wheel listed below. Check its SHA-256 against the [published checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS) and [release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json). Run these commands in an activated virtual environment. Adjust the archive path to match its download location.
 
 ```sh
-python -m pip install ./agent_domain_lighting-0.1.0a1-py3-none-any.whl
+python -m pip install ./agent_domain_lighting-0.1.0a2-py3-none-any.whl
 adp-lighting capabilities
 ```
 
 | Archive | SHA-256 |
 | --- | --- |
-| [agent_domain_lighting-0.1.0a1-py3-none-any.whl](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/agent_domain_lighting-0.1.0a1-py3-none-any.whl) | `0dc411d502a5154e187ceff0ad0f75ce02b5908c5762f5c0fd9460550fdd241c` |
-| [agent_domain_lighting-0.1.0a1.tar.gz](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.7/agent_domain_lighting-0.1.0a1.tar.gz) | `93891c948edf3b74ea07d1f93c30e2cd199ef5e92a26a411d8b4e0f117192f1f` |
+| [agent_domain_lighting-0.1.0a2-py3-none-any.whl](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_lighting-0.1.0a2-py3-none-any.whl) | `3ee4aed9e97f1abe1e0aa2caf5cdc6f1ebf5655fa8739bca36d29d1e4f0c4ae0` |
+| [agent_domain_lighting-0.1.0a2.tar.gz](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_lighting-0.1.0a2.tar.gz) | `3b73ed356b769dbfe604321672a932dc5b7f18dd2173d7e6957a61176214f272` |
 
-[Canonical release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.7)
+[Canonical release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9)
 
 ## Test this checkout
 
