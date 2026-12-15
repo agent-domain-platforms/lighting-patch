@@ -14,6 +14,21 @@ agent-domain-lighting 0.1.0a2 is an experimental alpha. This source distribution
 
 [Input limits and commands](packages/lighting/README.md) · [Agent guide](skills/mvr-dmx-patch/SKILL.md) · [Machine-readable index](capabilities.json)
 
+## Check your inputs
+
+Use [first-check.json](first-check.json) to compare your files with this version's supported inputs.
+The [online guide](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/#your-files) also links to the release and examples.
+Before opening files, run the version check in the JSON guide. Stop if
+`/version` is missing or differs from
+`0.1.0a2`.
+
+For a local trial, start with these synthetic source files. Source digests in the JSON guide cover the
+originals. Use fresh copies and review all conditions before running each command.
+
+- [examples/design.mvr](packages/lighting/examples/design.mvr) → venue-design.mvr. Copy the MVR 1.6 archive unchanged for import-mvr. It supplies the fixture UUIDs and design locations.
+- [examples/field-ok.csv](packages/lighting/examples/field-ok.csv) → venue-patch.csv. Copy the UTF-8 field CSV unchanged for import-patch. The address and footprint are measured in DMX slots within one universe.
+- [examples/mapping.json](packages/lighting/examples/mapping.json) → fixture-map.json. Keep the map for propose --mapping fixture-map.json after both imports. The sample's front-02 row has no UUID. Stop if a row cannot be matched to a unique MVR UUID.
+
 ## Check the example offline
 
 Use Python 3.12 at the root of this checkout. These commands show requirements and compare the bundled files with the saved receipt. They need no package installation.
@@ -57,6 +72,10 @@ python examples/run_demo.py demo-output
 ```
 
 Use a fresh output directory. The demo exercises a valid patch and a rejected update.
+
+## Existing-tool integration example
+
+[Match an MVR design to the handoff CSV with pymvr](https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pymvr-lighting/) provides runnable source, tested versions and explicit interoperability limits. The maintainers publish the [example source](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/pymvr-lighting) separately from this release snapshot.
 
 ## Supported inputs
 

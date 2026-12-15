@@ -195,5 +195,19 @@
       "examples/verified/lighting/sample/review-rejected.json": "c56105f6a989c22061a0614a4bed0e2de794d65ed4f0f9a909b4534407fe2509",
       "examples/verified/lighting/sample/workflow-result.json": "965cf9454678976a5a31995fa45b9bfd6203cc80529d7b3f82fd62672f6321ab"
     }
+  },
+  "first_check": {
+    "path": "first-check.json",
+    "sha256": "63fe450769c4a3dbfe024e93be4298086ec39ec4a9352fd146fe6657db005457",
+    "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/#your-files",
+    "version_check": {
+      "argv": [
+        "adp-lighting",
+        "capabilities"
+      ],
+      "json_pointer": "/version",
+      "expected": "0.1.0a2",
+      "stop_on_mismatch": true
+    }
   }
 }
