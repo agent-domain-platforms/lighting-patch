@@ -6,9 +6,29 @@ start address and channel footprint. The resulting CSV is an offline handoff.
 With GDTF checking enabled, the MVR's embedded fixture mode also supplies
 independent footprint evidence.
 
-## Quick start
+## Verify the release wheel
 
-From this directory, using Python 3.11 or later:
+The target repository prerelease tag is `v0.1.0-alpha.10` for Python package
+`agent-domain-lighting` version `0.1.0a3`. [Release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) ·
+[Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_lighting-0.1.0a3-py3-none-any.whl) ·
+[release-manifest.json](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) ·
+[SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
+
+Use the release links once the prerelease is published.
+
+Match the wheel filename and package version against the manifest. Compare
+the wheel's SHA-256 with both the manifest and `SHA256SUMS` before installing
+it in a Python 3.11+ virtual environment. Stop if any value differs.
+
+In that environment, run `adp-lighting capabilities`. Continue only if the
+JSON reports `ok: true`, `package: "agent-domain-lighting"`, and
+`version: "0.1.0a3"`. The installed CLI can check its version and capabilities
+without a source checkout.
+
+## Quick start from source
+
+The demo commands below use the checkout's bundled scripts and fixtures.
+From this package directory, using Python 3.11 or later:
 
 ```sh
 python -m pip install .
@@ -62,6 +82,69 @@ uses the larger declared or derived span for overlap reporting and blocks
 any width disagreement, missing resource or unknown mode. A default
 `import-mvr` and `import-patch` retain the original field CSV behavior and
 can recover receipts from an existing store.
+
+### Compare two patch validations
+
+In a source checkout that includes `compare-validations`, import the design
+once with `--with-gdtf`. Import each version of the field CSV, propose with
+that design revision, and use the `validation` reference returned by each
+`validate`. Both candidates may have blocking footprint or overlap findings.
+
+```sh
+adp-lighting --store rig.sqlite compare-validations --before BEFORE_VALIDATION --after AFTER_VALIDATION
+```
+
+For the shipped `design-with-gdtf.mvr` and `field-understated.csv`, make
+two CSV copies. In the first, change `front-01`'s footprint from 4 to 8.
+In the second, keep that fix and also move `front-02`'s address from 7 to 9.
+Compare the original to the first copy, then the first copy to the second.
+The first comparison resolves the footprint mismatch for one UUID and
+preserves the universe 1 conflict at inclusive slots 7–8. The second resolves
+those two conflicting slots.
+
+The JSON groups both kinds of finding into `resolved`, `persisted`, and
+`introduced`. Footprint differences follow fixture UUIDs. Address conflicts
+track slots occupied by multiple fixtures in each universe even if CSV rows
+are reordered or the fixtures sharing a slot change. The command requires
+complete matches, the default field CSV profile and the same GDTF-checked
+design revision in both validations. Unsupported or unresolved inputs stop
+the comparison. The command is read-only, needs no operation ID, and returns
+the same answer on retry. It verifies the stored references and rechecks
+the report against its saved inputs. A damaged or inconsistent report
+returns a JSON error. Existing validation reviews and committed CSV
+exports remain available through their original references.
+
+### Suggest a contiguous slot range
+
+In a source checkout that includes `suggest-free-slots`, pass the patch
+`revision` returned by `import-patch` or the stored reference returned by
+`validate` as the occupancy source.
+
+```sh
+adp-lighting --store rig.sqlite suggest-free-slots --patch PATCH_REVISION --universe 1 --start 1 --width 8
+```
+
+The command searches from the given start through slot 512 in the selected
+universe. With the shipped `field-ok.csv`, the first candidate is `[9, 16]`
+inclusive. The patch-only option uses the declared CSV widths. Use
+`--validation VALIDATION` for checked occupancy, including effective GDTF
+widths when the design was imported with GDTF checking. It treats overlapping
+occupied slots as occupied once. Suggestions describe the supplied snapshot.
+
+An empty result has `candidate: null` and a `reason` of `universe_boundary`,
+`no_contiguous_space`, or `occupancy_unverified`. The last reason covers
+unknown widths in the selected universe or unresolved validation errors.
+Invalid arguments or references return JSON with `ok: false`. The command
+does not create a revision or operation receipt. Repeating the same query
+against the same reference returns the same answer.
+
+The capability card lists required and mutually exclusive arguments,
+including the valid universe range of 1–63999 and slot or width range of
+1–512. A null candidate is a completed search with exit code 0. For
+`universe_boundary`, review the start or requested width. For
+`no_contiguous_space`, review the start or explicitly select another
+universe. For `occupancy_unverified`, resolve the missing evidence before
+trying again.
 
 ### Reconcile, review and hand off
 
@@ -166,5 +249,7 @@ own design MVR, and console interoperability, are still unverified.
 python -m pip install build pytest
 python -m pytest -q
 python -m build
-python -m pip install --no-deps dist/agent_domain_lighting-0.1.0a2-py3-none-any.whl
+python -m pip install --no-deps dist/agent_domain_lighting-0.1.0a3-py3-none-any.whl
 ```
+
+The build produces the wheel and the source archive `dist/agent_domain_lighting-0.1.0a3.tar.gz`.

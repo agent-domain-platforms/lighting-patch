@@ -2,6 +2,7 @@ import csv
 import io
 import json
 import os
+import sqlite3
 import subprocess
 import sys
 import zipfile
@@ -10,8 +11,10 @@ from pathlib import Path
 
 import pytest
 
+from adp_lighting import workflow
 from adp_lighting.inputs import InputError, parse_mapping, parse_mvr, parse_patch
 from adp_lighting.reconcile import compare
+from adp_lighting.store import open_store
 
 PACKAGE = Path(__file__).resolve().parents[1]
 EXAMPLES = PACKAGE / "examples"
@@ -55,6 +58,146 @@ def propose(cli, design, patch, operation_id, *flags):
 
 def validate(cli, candidate, operation_id):
     return cli("validate", "--candidate", candidate, "--operation-id", operation_id)["validation"]
+
+
+def test_suggest_free_slots_is_read_only_and_preserves_handoff(cli, tmp_path):
+    path = tmp_path / "store.sqlite"
+    with open_store(path, create=True) as store:
+        design = workflow.import_source(store, "design", (EXAMPLES / "design-with-gdtf.mvr").read_bytes(),
+                                        with_gdtf=True)["revision"]
+        field = workflow.import_source(store, "patch", (EXAMPLES / "field-ok.csv").read_bytes())["revision"]
+        candidate = workflow.propose(store, design, field, None, (EXAMPLES / "mapping.json").read_bytes())
+        checked = workflow.validate(store, candidate["candidate"])
+        head = workflow.commit(store, checked["candidate"], checked["validation"])["revision"]
+        raw = workflow.import_source(store, "patch", (EXAMPLES / "field-understated.csv").read_bytes())["revision"]
+        candidate = workflow.propose(store, design, raw, head, b"{}")
+        understated = workflow.validate(store, candidate["candidate"])["validation"]
+
+    artifact = cli("export-csv", "--revision", head, "--operation-id", "handoff")["artifact"]
+    handoff = tmp_path / "handoff.csv"
+    cli("write-artifact", "--artifact", artifact, "--output", handoff)
+    saved = path.read_bytes(), handoff.read_bytes()
+
+    def ask(*source, start=1, width=8, code=0):
+        return cli("suggest-free-slots", "--universe", 1, "--start", start, "--width", width,
+                   *source, code=code)
+
+    first = ask("--patch", field)
+    assert first["candidate"] == [9, 16] and first["reason"] is None
+    assert ask("--patch", field) == first
+    assert ask("--patch", field, start=505)["candidate"] == [505, 512]
+    bounded = ask("--patch", field, start=506)
+    assert bounded["candidate"] is None and bounded["reason"] == "universe_boundary"
+    full = ask("--patch", field, width=512)
+    assert full["candidate"] is None and full["reason"] == "no_contiguous_space"
+    assert ask("--patch", raw, width=2)["candidate"] == [5, 6]
+    assert ask("--validation", understated, width=2)["candidate"] == [15, 16]
+    assert ask("--patch", field, start=0, code=2)["ok"] is False
+    assert ask("--patch", field, "--validation", understated, code=2)["ok"] is False
+    assert cli("status")["head"] == head
+    assert cli("verify-csv", "--revision", head, "--file", handoff)["rows"] == 3
+    assert (path.read_bytes(), handoff.read_bytes()) == saved
+
+
+def test_compare_validations_preserves_handoff_and_slots(cli, tmp_path):
+    path = tmp_path / "store.sqlite"
+    design_data = (EXAMPLES / "design-with-gdtf.mvr").read_bytes()
+    original = (EXAMPLES / "field-understated.csv").read_bytes()
+    width_fixed = original.replace(b"Wash,1,1,4", b"Wash,1,1,8")
+    repaired = width_fixed.replace(b"Wash,1,7,8", b"Wash,1,9,8")
+    dense = width_fixed.replace(b"Profile,2,1,16", b"Profile,1,8,16")
+    head = None
+    with open_store(path, create=True) as store:
+        design = workflow.import_source(store, "design", design_data, with_gdtf=True)["revision"]
+        plain = workflow.import_source(store, "design", design_data)["revision"]
+
+        def check(data, *, against=design, mapping=b"{}"):
+            patch = workflow.import_source(store, "patch", data)["revision"]
+            proposal = workflow.propose(store, against, patch, head, mapping)
+            return workflow.validate(store, proposal["candidate"])
+
+        good = check((EXAMPLES / "field-ok.csv").read_bytes(),
+                     mapping=(EXAMPLES / "mapping.json").read_bytes())
+        head = workflow.commit(store, good["candidate"], good["validation"])["revision"]
+        original_ref, width_ref, repaired_ref, dense_ref = [
+            check(csv_bytes)["validation"] for csv_bytes in (original, width_fixed, repaired, dense)
+        ]
+        header, *rows = dense.splitlines()
+        reordered = b"\n".join([header, *reversed(rows)]) + b"\n"
+        reordered_ref = check(reordered)["validation"]
+        incomplete_ref = check(b"\n".join(original.splitlines()[:-1]) + b"\n")["validation"]
+        plain_ref = check(original, against=plain)["validation"]
+
+    artifact = cli("export-csv", "--revision", head, "--operation-id", "handoff")["artifact"]
+    handoff = tmp_path / "handoff.csv"
+    cli("write-artifact", "--artifact", artifact, "--output", handoff)
+    original_csv, original_store = handoff.read_bytes(), path.read_bytes()
+
+    def delta(before, after, *, code=0):
+        return cli("compare-validations", "--before", before, "--after", after, code=code)
+
+    widths = delta(original_ref, width_ref)
+    assert widths == delta(original_ref, width_ref)
+    assert widths["before"]["validation"] == original_ref and not widths["after"]["valid"]
+    assert widths["footprint_mismatches"]["resolved"] == [{
+        "uuid": "bf5dfb87-4cc4-4416-8d26-e54224670201",
+        "before": {"declared": 4, "gdtf": 8}, "after": None,
+    }]
+    overlap = {"universe": 1, "slots": [7, 8]}
+    assert widths["address_conflicts"] == {"resolved": [], "persisted": [overlap], "introduced": []}
+    shifted = delta(width_ref, repaired_ref)
+    assert shifted["after"]["valid"] and shifted["address_conflicts"]["resolved"] == [overlap]
+    assert delta(width_ref, dense_ref)["address_conflicts"]["introduced"] == [
+        {"universe": 1, "slots": [9, 14]},
+    ]
+    assert delta(dense_ref, reordered_ref)["address_conflicts"] == {
+        "resolved": [], "persisted": [{"universe": 1, "slots": [7, 14]}], "introduced": [],
+    }
+    assert "same design revision" in delta(original_ref, plain_ref, code=2)["error"]
+    assert "footprint checking" in delta(plain_ref, plain_ref, code=2)["error"]
+    assert "incomplete" in delta(original_ref, incomplete_ref, code=2)["error"]
+    assert cli("status")["head"] == head
+    assert cli("verify-csv", "--revision", head, "--file", handoff)["rows"] == 3
+    assert handoff.read_bytes() == original_csv and path.read_bytes() == original_store
+
+
+def test_compare_rejects_corrupt_validation_without_writing(cli, tmp_path):
+    path = tmp_path / "store.sqlite"
+    with open_store(path, create=True) as store:
+        design = workflow.import_source(store, "design", (EXAMPLES / "design-with-gdtf.mvr").read_bytes(),
+                                        with_gdtf=True)["revision"]
+        data = (EXAMPLES / "field-understated.csv").read_bytes()
+        validations = []
+        for raw in (data, data.replace(b"Wash,1,1,4", b"Wash,1,1,8")):
+            patch = workflow.import_source(store, "patch", raw)["revision"]
+            candidate = workflow.propose(store, design, patch, None, b"{}")["candidate"]
+            validations.append(workflow.validate(store, candidate)["validation"])
+        before, after = validations
+        body = store.get(after, "validation")
+        body["report"]["valid"] = True
+        rehashed = store.put("validation", body)
+
+    def compare_refs(right, code=0):
+        saved = path.read_bytes()
+        result = cli("compare-validations", "--before", before, "--after", right, code=code)
+        assert path.read_bytes() == saved
+        return result
+
+    control = compare_refs(after)
+    assert control["after"]["valid"] is False
+    assert control["address_conflicts"]["persisted"] == [{"universe": 1, "slots": [7, 8]}]
+    assert "differs from its candidate and inputs" in compare_refs(rehashed, code=2)["error"]
+    with sqlite3.connect(path) as db:
+        original = db.execute("SELECT body FROM objects WHERE ref=?", (after,)).fetchone()[0]
+    missing = json.loads(original)
+    del missing["report"]["matches"]
+    for payload in (json.dumps(body), json.dumps(missing), "{"):
+        with sqlite3.connect(path) as db:
+            db.execute("UPDATE objects SET body=? WHERE ref=?", (payload, after))
+        assert "does not match its reference" in compare_refs(after, code=2)["error"]
+    with sqlite3.connect(path) as db:
+        db.execute("UPDATE objects SET body=? WHERE ref=?", (original, after))
+    assert compare_refs(after) == control
 
 
 def test_demo_preserves_head_and_verifies_committed_csv(tmp_path):

@@ -1,7 +1,9 @@
 """Domain operations applied within one store transaction."""
 
+from .free_slots import free_range
 from .gdtf import attach_footprints
 from .inputs import FIELD_PROFILE, MA3_PROFILE, parse_ma3_patch, parse_mapping, parse_mvr, parse_patch
+from .patch_comparison import patch_delta
 from .reconcile import compare, handoff_rows, render_csv, verify_csv
 from .store import StateError, Store, digest, encode
 
@@ -33,21 +35,76 @@ def propose(store: Store, design: str, patch: str, base: str | None, data: bytes
     return {"candidate": candidate, "base_revision": base}
 
 
-def validate(store: Store, candidate_ref: str) -> dict:
+def validation_body(store: Store, candidate_ref: str) -> dict:
     candidate = store.get(candidate_ref, "candidate")
     design = store.get(candidate["design"], "design")
     patch = store.get(candidate["patch"], "patch")
     report = compare(design["fixtures"], patch["rows"], candidate["mapping"])
     if "profile" in patch:
         report["patch_source"] = {key: value for key, value in patch.items() if key != "rows"}
-    validation = store.put("validation", {
-        "candidate": candidate_ref, "inputs": candidate, "report": report,
-    })
+    return {"candidate": candidate_ref, "inputs": candidate, "report": report}
+
+
+def validate(store: Store, candidate_ref: str) -> dict:
+    body = validation_body(store, candidate_ref)
+    report = body["report"]
+    validation = store.put("validation", body)
     return {
         "validation": validation, "candidate": candidate_ref,
         "valid": report["valid"], "counts": report["counts"],
         "error_count": sum(issue["severity"] == "error" for issue in report["issues"]),
     }
+
+
+def checked_validation(store: Store, ref: str) -> dict:
+    evidence = store.get(ref, "validation")
+    try:
+        expected = validation_body(store, evidence["candidate"])
+    except (KeyError, TypeError, AttributeError, IndexError) as error:
+        raise StateError(f"Invalid stored validation inputs: {ref}") from error
+    if encode(evidence) != encode(expected):
+        raise StateError(f"Stored validation differs from its candidate and inputs: {ref}")
+    return evidence
+
+
+def compare_validations(store: Store, before: str, after: str) -> dict:
+    old = checked_validation(store, before)
+    new = old if before == after else checked_validation(store, after)
+    design = old["inputs"]["design"]
+    if design != new["inputs"]["design"]:
+        raise StateError("Comparison requires the same design revision")
+    return {
+        "design": design,
+        "before": {"candidate": old["candidate"], "validation": before, "valid": old["report"]["valid"]},
+        "after": {"candidate": new["candidate"], "validation": after, "valid": new["report"]["valid"]},
+        **patch_delta(old["report"], new["report"]),
+    }
+
+
+def suggest_free_slots(
+    store: Store, universe: int, start: int, width: int, *, patch: str | None, validation: str | None
+) -> dict:
+    if validation is not None:
+        report = checked_validation(store, validation)["report"]
+        uncertain = any(
+            issue["severity"] == "error"
+            and issue["code"] not in {"address_conflict", "gdtf_footprint_mismatch"}
+            for issue in report["issues"]
+        )
+        occupied = [
+            (match["patch"]["address"],
+             match.get("footprint_check", {}).get("overlap_checked_footprint", match["patch"]["footprint"]))
+            for match in report["matches"] if match["patch"]["universe"] == universe
+        ]
+        source = {"validation": validation}
+    else:
+        rows = store.get(patch, "patch")["rows"]
+        occupied = [(row["address"], row["footprint"]) for row in rows if row["universe"] == universe]
+        uncertain = False
+        source = {"patch": patch}
+    candidate, reason = free_range(None if uncertain else occupied, start, width)
+    return {**source, "universe": universe, "start": start, "width": width,
+            "candidate": candidate, "reason": reason}
 
 
 def commit(store: Store, candidate_ref: str, validation_ref: str) -> dict:

@@ -6,37 +6,37 @@
   "relative_paths_base": "repository-root",
   "repository": "https://github.com/agent-domain-platforms/agent-domain-platforms",
   "distribution": {
-    "tag": "v0.1.0-alpha.9",
-    "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
-    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9",
-    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json",
-    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS"
+    "tag": "v0.1.0-alpha.10",
+    "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10",
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS"
   },
   "platforms": [
     {
       "domain": "lighting",
       "name": "agent-domain-lighting",
-      "version": "0.1.0a2",
+      "version": "0.1.0a3",
       "runtime": "python>=3.11",
       "cli": "adp-lighting",
       "capability": "packages/lighting/src/adp_lighting/capabilities.json",
-      "intent": "Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping. Read single-break GDTF mode footprints to detect understated DMX ranges and hidden overlaps.",
+      "intent": "Compare an MVR lighting design and DMX patch CSV by fixture UUID or explicit mapping. Find address collisions, read grandMA3 Patch2PDF and verify single-break GDTF footprints offline.",
       "readme": "packages/lighting/README.md",
       "source": "packages/lighting",
       "license": "Apache-2.0",
-      "introduction": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/4b6ef1711a040f9af9815b120792714997d471dc/docs/tasks/lighting.md",
+      "introduction": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8/docs/tasks/lighting.md",
       "release_assets": [
         {
-          "filename": "agent_domain_lighting-0.1.0a2-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_lighting-0.1.0a2-py3-none-any.whl",
-          "sha256": "3ee4aed9e97f1abe1e0aa2caf5cdc6f1ebf5655fa8739bca36d29d1e4f0c4ae0",
-          "size_bytes": 27473
+          "filename": "agent_domain_lighting-0.1.0a3-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_lighting-0.1.0a3-py3-none-any.whl",
+          "sha256": "b9721d39b42eab40bb955048a62cafab8dafccb55f4fd210d58e05b9c2d4de2e",
+          "size_bytes": 32819
         },
         {
-          "filename": "agent_domain_lighting-0.1.0a2.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_lighting-0.1.0a2.tar.gz",
-          "sha256": "3b73ed356b769dbfe604321672a932dc5b7f18dd2173d7e6957a61176214f272",
-          "size_bytes": 39031
+          "filename": "agent_domain_lighting-0.1.0a3.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_lighting-0.1.0a3.tar.gz",
+          "sha256": "58cc2c56d0e3bb3ffaf9d8d9283d0a022ebcfa3c0c4dba0699f879ce984e5368",
+          "size_bytes": 47588
         }
       ],
       "install_argv": [
@@ -44,7 +44,7 @@
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_lighting-0.1.0a2-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_lighting-0.1.0a3-py3-none-any.whl"
       ],
       "capability_argv": [
         "adp-lighting",
@@ -65,7 +65,7 @@
           "requirement": "Writing an artifact requires an existing local output directory with hard link support."
         }
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/lighting/src/adp_lighting/capabilities.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/lighting/src/adp_lighting/capabilities.json",
       "selection_hints": {
         "task_phrases": [
           "Reconcile a grandMA3 Patch2PDF CSV with MVR fixtures using explicit mapping",
@@ -90,8 +90,8 @@
       "source_distribution": {
         "kind": "monorepo",
         "domain": "lighting",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.9/packages/lighting",
-        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json"
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/lighting",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json"
       }
     }
   ],
@@ -193,12 +193,12 @@
       "examples/verified/lighting/sample/handoff.csv": "3d9a64f53c90680416db54f44860e65992573f31befff64fa3900b36348553c1",
       "examples/verified/lighting/sample/review-ok.json": "d3446370a3e4ded9a3be243fd38517d61d78a2369afbef7ca2aa4a1681b089fa",
       "examples/verified/lighting/sample/review-rejected.json": "c56105f6a989c22061a0614a4bed0e2de794d65ed4f0f9a909b4534407fe2509",
-      "examples/verified/lighting/sample/workflow-result.json": "965cf9454678976a5a31995fa45b9bfd6203cc80529d7b3f82fd62672f6321ab"
+      "examples/verified/lighting/sample/workflow-result.json": "fadc42bf5bf3f9e3a47a83f0cfd1bb6fb854b6fbe3d7b9236bcd7c06013e467c"
     }
   },
   "first_check": {
     "path": "first-check.json",
-    "sha256": "63fe450769c4a3dbfe024e93be4298086ec39ec4a9352fd146fe6657db005457",
+    "sha256": "1517f4199fb53e5e1d0184c2b9c13e925d635401d82a470965b9bca55513a7b2",
     "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/#your-files",
     "version_check": {
       "argv": [
@@ -206,7 +206,7 @@
         "capabilities"
       ],
       "json_pointer": "/version",
-      "expected": "0.1.0a2",
+      "expected": "0.1.0a3",
       "stop_on_mismatch": true
     }
   }

@@ -2,248 +2,258 @@
   "schema_version": "1",
   "canonical_repository": "https://github.com/agent-domain-platforms/agent-domain-platforms",
   "package": {
-    "tag": "v0.1.0-alpha.9",
-    "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+    "tag": "v0.1.0-alpha.10",
+    "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
     "path": "packages/lighting"
   },
   "catalog": {
-    "tag": "v0.1.0-alpha.9",
-    "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+    "tag": "v0.1.0-alpha.10",
+    "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
     "path": "capabilities.json"
   },
   "skill": {
-    "tag": "skills-v0.1.4",
-    "commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+    "tag": "skills-v0.1.5",
+    "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
     "path": "skills/mvr-dmx-patch"
   },
   "example": {
-    "tag": "skills-v0.1.4",
-    "commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+    "tag": "skills-v0.1.5",
+    "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
     "path": "examples/verified/lighting",
     "catalog": "site/catalog.json"
   },
   "generator": {
     "path": "tools/build_domain_distributions.py",
-    "sha256": "6f7ab80f063cfb06d3305cb5fb286cdbb9f70a0b4ae536ecbe70fbc72b25d1b9"
+    "sha256": "29a20bbaad9a6d4652e40a33fffc1d037ee7625fb1a181d51a95f60a418244c7"
   },
   "files": {
     ".gitattributes": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": ".gitattributes",
       "sha256": "79fba5133d12b0c2ccfb1142a45c1704fc7724ea024272f5b0a67bb7730965fd"
     },
     ".gitignore": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": ".gitignore",
       "sha256": "1fdeb0425839191c2c45a87053979718d505604bc9d51ea6b7536dad27b62804"
     },
     "LICENSE": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "LICENSE",
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     "README.md": {
-      "sha256": "ca9c90e1dc43db1778948cf944463d0d0922491c702de20adc2b2bccc60f5ec5"
+      "sha256": "48c3c26ce19da293d9815bbb2193c6adde85a04ce3e01219bc718d6555a83cea"
     },
     "capabilities.json": {
-      "sha256": "cd44df105a9a8fe3906edfb4a4feb66872603955b129f85ac6681f715f9c4002"
+      "sha256": "ddab83fcbb254d14b3edb3abede49ad8b253ce504194dc37b646bd14d09c13cb"
     },
     "examples/verified/lighting/README.md": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "examples/verified/lighting/README.md",
-      "sha256": "fdde7d030da29d55bef4fa7b570a1eae298da72720e8436bfb36ec8c4767c3bc"
+      "sha256": "6c8d114a62c968ffff1656e6c06014c1e10dc4d18b6b866e1b52e883cafaedd3"
     },
     "examples/verified/lighting/run.py": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "examples/verified/lighting/run.py",
-      "sha256": "af959ebafad838d28e9183269831e436ca26a94e55d8e74bbf40bbc3d488a890"
+      "sha256": "3e7cc18832dbbac3f32148d993a1a7fbec6839b0894a04279405c0f19081a48a"
     },
     "examples/verified/lighting/sample/handoff.csv": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "examples/verified/lighting/sample/handoff.csv",
       "sha256": "3d9a64f53c90680416db54f44860e65992573f31befff64fa3900b36348553c1"
     },
     "examples/verified/lighting/sample/review-ok.json": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "examples/verified/lighting/sample/review-ok.json",
       "sha256": "d3446370a3e4ded9a3be243fd38517d61d78a2369afbef7ca2aa4a1681b089fa"
     },
     "examples/verified/lighting/sample/review-rejected.json": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "examples/verified/lighting/sample/review-rejected.json",
       "sha256": "c56105f6a989c22061a0614a4bed0e2de794d65ed4f0f9a909b4534407fe2509"
     },
     "examples/verified/lighting/sample/workflow-result.json": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "examples/verified/lighting/sample/workflow-result.json",
-      "sha256": "965cf9454678976a5a31995fa45b9bfd6203cc80529d7b3f82fd62672f6321ab"
+      "sha256": "fadc42bf5bf3f9e3a47a83f0cfd1bb6fb854b6fbe3d7b9236bcd7c06013e467c"
     },
     "first-check.json": {
-      "sha256": "63fe450769c4a3dbfe024e93be4298086ec39ec4a9352fd146fe6657db005457"
+      "sha256": "1517f4199fb53e5e1d0184c2b9c13e925d635401d82a470965b9bca55513a7b2"
     },
     "packages/lighting/LICENSE": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/lighting/LICENSE",
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     "packages/lighting/MANIFEST.in": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/lighting/MANIFEST.in",
       "sha256": "a2c37ecefe2dfbee72e5c288166fce4aa4a3cb766afdf05fecfe47a11366a670"
     },
     "packages/lighting/README.md": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/lighting/README.md",
-      "sha256": "d8628f4e4374cc0837d0777efc64f7b1759176e791e169f0bc1385b7fe70af71"
+      "sha256": "9ffbfcfd57ec34f300a73376caa4f9f2e48f9e081f2eee43284aeedb63da810a"
     },
     "packages/lighting/THIRD_PARTY_NOTICES.md": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/lighting/THIRD_PARTY_NOTICES.md",
       "sha256": "fdb5d57bfab8f67cd67bd5912637f59997876e2707e8a7d64530cfc69c99be55"
     },
     "packages/lighting/capabilities.json": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/lighting/capabilities.json",
-      "sha256": "1f1f0c1e1c5732f4a7923dfaddda3b1fdf5ced4adf546d1cde5f777c069ff6ef"
+      "sha256": "039045543161b1bf125e72f402fb6854886e361138d4c4343770b9b602532aa9"
     },
     "packages/lighting/examples/ADP@DemoFixture.gdtf": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/lighting/examples/ADP@DemoFixture.gdtf",
       "sha256": "b28203f8804379462832f91173c5d8338f3f223144e0e1c2d88e0384e1f1d00f"
     },
     "packages/lighting/examples/design-with-gdtf.mvr": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/lighting/examples/design-with-gdtf.mvr",
       "sha256": "41669afa65621e44fa8cd3518de852bac506425784764f6124ed7fb832d86412"
     },
     "packages/lighting/examples/design.mvr": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/lighting/examples/design.mvr",
       "sha256": "7ee9117921cda908e51b6e2e854dc054c3f2c2581591f362cce3d4941a850774"
     },
     "packages/lighting/examples/field-ok.csv": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/lighting/examples/field-ok.csv",
       "sha256": "a7b484721280ac9c23d475b86b46275bc58f933769670cd90bc41e59f7e10163"
     },
     "packages/lighting/examples/field-rejected.csv": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/lighting/examples/field-rejected.csv",
       "sha256": "e7eef1b5694743e4bd60629f1f337324262aa68f8318347c4cbd194965624928"
     },
     "packages/lighting/examples/field-understated.csv": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/lighting/examples/field-understated.csv",
       "sha256": "031cc487f3ab155f116a616502bdaf4fee8873f63aea78cb87c998145ee22a15"
     },
     "packages/lighting/examples/make_fixtures.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/lighting/examples/make_fixtures.py",
       "sha256": "60e36e96d347a93092ac109c9a20de6512c3a25af978410b94f963b0143625ca"
     },
     "packages/lighting/examples/make_upgrade_fixtures.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/lighting/examples/make_upgrade_fixtures.py",
       "sha256": "5e0d4c3ed080dfecfd25500b1ee7ee725aa55c7b7792a0db35da9523ce9c51ed"
     },
     "packages/lighting/examples/mapping.json": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/lighting/examples/mapping.json",
       "sha256": "f99629a832a91a20f47938490d80393d2a275bbbb4219bae6c895cb5af7f3461"
     },
     "packages/lighting/examples/patch2pdf-mapping.json": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/lighting/examples/patch2pdf-mapping.json",
       "sha256": "ab4ed487d810de3f6797d4cec72924b8b3ee1dcce8e10a8ccdc1ddbc771fe5e8"
     },
     "packages/lighting/examples/patch2pdf-ok.csv": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/lighting/examples/patch2pdf-ok.csv",
       "sha256": "d2ff837d31ddf8ac31a5c3fe7d59b812fc4b9c763de72df035e68668fc472a31"
     },
     "packages/lighting/examples/run_demo.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/lighting/examples/run_demo.py",
       "sha256": "6a78563fef9db9d23540ae697ce3384aee8e9b203de87cae6a774cb5169d73eb"
     },
     "packages/lighting/examples/run_upgrade_demo.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/lighting/examples/run_upgrade_demo.py",
       "sha256": "10c7af68246dcc5687c57a7f06b93e25988d619f5570471c047e85c0dc7b3d24"
     },
     "packages/lighting/pyproject.toml": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/lighting/pyproject.toml",
-      "sha256": "9cf6f8e7522d2da93303b4f4ae5387fd5b4e5ef95f331fd2acdad0f271488150"
+      "sha256": "751853b09d3019ce4181d722c79d36e31a94caa8442f47e286abf79094e83f6d"
     },
     "packages/lighting/src/adp_lighting/__init__.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/lighting/src/adp_lighting/__init__.py",
-      "sha256": "e6dc500f2d94aff3ba3c603f5708f41bd1de03c6c5cf29e374c256ac8ecf33be"
+      "sha256": "e28671021971ea04f5efaabc72b2d08f128a55b6ca9bdb1a29d40c811b11b1e8"
     },
     "packages/lighting/src/adp_lighting/capabilities.json": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/lighting/src/adp_lighting/capabilities.json",
-      "sha256": "1f1f0c1e1c5732f4a7923dfaddda3b1fdf5ced4adf546d1cde5f777c069ff6ef"
+      "sha256": "039045543161b1bf125e72f402fb6854886e361138d4c4343770b9b602532aa9"
     },
     "packages/lighting/src/adp_lighting/cli.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/lighting/src/adp_lighting/cli.py",
-      "sha256": "37cbedfba32267b2d3837131e4a1e02cb7472e3ff55e04631a7c0ef78ad630e6"
+      "sha256": "2b9324ae888f2c1626f0dd20803d3464867966d72ebca15609188f1ab60d9f66"
+    },
+    "packages/lighting/src/adp_lighting/free_slots.py": {
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+      "source_path": "packages/lighting/src/adp_lighting/free_slots.py",
+      "sha256": "b83ce17c85c3123ed2fff9eed9bae23adff4a1157bea77f7efb666029e76b124"
     },
     "packages/lighting/src/adp_lighting/gdtf.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/lighting/src/adp_lighting/gdtf.py",
       "sha256": "32dcb6aa63ee2b5452aace6186e1d1992d24a2fc097f971d8bd4f96f703ab338"
     },
     "packages/lighting/src/adp_lighting/inputs.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/lighting/src/adp_lighting/inputs.py",
       "sha256": "aa1853f0548a0bf7bfd681ea795807c53b96e1d2a55e9a4364923d042fac0097"
     },
+    "packages/lighting/src/adp_lighting/patch_comparison.py": {
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+      "source_path": "packages/lighting/src/adp_lighting/patch_comparison.py",
+      "sha256": "5b0dd588717a2facea385817003e88122ffd8acfd532366bc8f2e1196b9f6ceb"
+    },
     "packages/lighting/src/adp_lighting/reconcile.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/lighting/src/adp_lighting/reconcile.py",
       "sha256": "466b9347a3d8ae5934928b52e73e92cf5cfe9144c8468c748d03788367013884"
     },
     "packages/lighting/src/adp_lighting/store.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/lighting/src/adp_lighting/store.py",
-      "sha256": "fac2fd8784be0bf3b7bc289a6a03e9a66603331a1da1b400552292cc947984e6"
+      "sha256": "99510a7490a8d3bb00429717966dbb27cacb0a4b9920a0222d7622aa7bab713a"
     },
     "packages/lighting/src/adp_lighting/workflow.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/lighting/src/adp_lighting/workflow.py",
-      "sha256": "21579fb02aa25805b1cb8c633b131938e03bef4df37f895ed2db5d3a2e7580e4"
+      "sha256": "246a9223cb9b53f838ca5a7caf3f8d0a60129c4ce4ec20bda042f4a26768a585"
     },
     "packages/lighting/tests/test_upgrade.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/lighting/tests/test_upgrade.py",
       "sha256": "34bea99c1bcc46a9b72f8a1d1b58637d96e5deed5b275ef08df077f9c298745e"
     },
     "packages/lighting/tests/test_workflow.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/lighting/tests/test_workflow.py",
-      "sha256": "0239257c867258656fb51ebb9fbcb16d951bb6353afc76c349b9f9cd937108cb"
+      "sha256": "100d93c8f2e56baa813366943294b564f431d39b71879e3e5d985ac5385502ab"
     },
     "skills/mvr-dmx-patch/SKILL.md": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "skills/mvr-dmx-patch/SKILL.md",
-      "sha256": "44e731dbab961eb93cbc838ea1e46327382de63da42877f234d2c089589e3eb6"
+      "sha256": "98ccc140b99769bc1ef5cd3137e7e4f47252907e9a2374ccf6bd4eb2c2e99bf9"
     },
     "tools/source_cli.py": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "tools/source_cli.py",
       "sha256": "4b3b73d1a6955bd15e971686e3090db15ce460d494856a1a655e6322ac35da5e"
     },
     "tools/try_workflow.py": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "tools/try_workflow.py",
       "sha256": "16feeb3a8241e082d9e58435a8801018b48acac05dcab6a31402b2d811c48caf"
     }
   },
   "first_check": {
-    "base_commit": "5eaaacf58e575ce589e3daa7192fdf0daaa77772",
+    "base_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
     "base_path": "site/tasks/lighting/first-check.json",
     "inputs_path": "docs/first-checks/inputs/lighting.json",
     "inputs_sha256": "7699d2ce91f5f14dff6d001685e6d65a0d3679542c78e40ae239ccc19ba349fe",
