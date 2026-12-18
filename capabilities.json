@@ -198,7 +198,7 @@
   },
   "first_check": {
     "path": "first-check.json",
-    "sha256": "1517f4199fb53e5e1d0184c2b9c13e925d635401d82a470965b9bca55513a7b2",
+    "sha256": "962beccde5abad56180486c23ecdb4815d400b29b895d4b3fe303d5767bd27da",
     "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/lighting/#your-files",
     "version_check": {
       "argv": [
